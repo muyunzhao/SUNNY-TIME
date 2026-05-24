@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟 · 学习计时</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+  <div id="kiwi-fx-layer" class="fx-layer" aria-hidden="true"></div>
+  <div id="climb-fx-layer" class="fx-layer" aria-hidden="true"></div>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🥝</span>
+        <h1>番茄钟</h1>
+      </div>
+      <p class="subtitle">专注学习，记录每一天</p>
+      <div id="exercise-badge" class="exercise-badge" hidden>
+        <span>🧗</span> 已运动
+      </div>
+    </header>
+    <main id="view-home" class="view view--active">
+      <section class="timer-section card">
+        <div class="timer-ring">
+          <svg class="timer-svg" viewBox="0 0 200 200">
+            <circle class="timer-track" cx="100" cy="100" r="88" />
+            <circle class="timer-progress" cx="100" cy="100" r="88" />
+          </svg>
+          <div class="timer-display">
+            <span id="timer" class="timer-value">00:00:00</span>
+            <span class="timer-label">本次学习</span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btn-start" class="btn btn-primary"><span class="btn-icon">▶</span> 开始</button>
+          <button id="btn-pause" class="btn btn-secondary" disabled><span class="btn-icon">⏸</span> 暂停</button>
+          <button id="btn-reset" class="btn btn-ghost"><span class="btn-icon">↺</span> 重置</button>
+        </div>
+        <div class="today-summary">
+          <span class="today-label">今日累计</span>
+          <span id="today-total" class="today-value">0 分钟</span>
+        </div>
+      </section>
+      <section class="calendar-section card">
+        <div class="calendar-header">
+          <button id="prev-month" class="nav-btn" aria-label="上个月">‹</button>
+          <h2 id="calendar-title" class="calendar-title"></h2>
+          <button id="next-month" class="nav-btn" aria-label="下个月">›</button>
+        </div>
+        <div class="weekdays"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <div id="day-detail" class="day-detail">
+          <button id="day-detail-close" class="day-detail-close" aria-label="收起">×</button>
+          <div class="day-detail-header">
+            <span id="day-detail-date" class="day-detail-date"></span>
+            <span id="day-detail-total" class="day-detail-total"></span>
+            <span id="day-detail-exercise" class="day-detail-exercise"></span>
+          </div>
+          <div id="day-detail-sessions" class="day-detail-sessions"></div>
+        </div>
+        <div class="calendar-legend">
+          <span class="legend-item"><span class="dot dot-none"></span>无记录</span>
+          <span class="legend-item"><span class="dot dot-low"></span>&lt; 30 分钟</span>
+          <span class="legend-item"><span class="dot dot-mid"></span>30–90 分钟</span>
+          <span class="legend-item"><span class="dot dot-high"></span>&gt; 90 分钟</span>
+        </div>
+      </section>
+    </main>
+    <main id="view-stats" class="view" hidden>
+      <section class="card stats-page">
+        <h2 class="page-title">学习统计</h2>
+        <div class="stats-cards">
+          <div class="stat-card"><span class="stat-num" id="stat-total-hours">0</span><span class="stat-label">累计小时</span></div>
+          <div class="stat-card"><span class="stat-num" id="stat-active-days">0</span><span class="stat-label">学习天数</span></div>
+          <div class="stat-card"><span class="stat-num" id="stat-avg-min">0</span><span class="stat-label">日均分钟</span></div>
+        </div>
+        <h3 class="chart-title">近 7 日学习时长</h3>
+        <div id="study-chart" class="bar-chart"></div>
+        <h3 class="chart-title">近 7 日运动打卡</h3>
+        <div id="exercise-chart-stats" class="bar-chart bar-chart--exercise"></div>
+      </section>
+    </main>
+    <aside id="view-exercise" class="view view--side" hidden>
+      <section class="card exercise-page">
+        <h2 class="page-title">🧗 运动打卡</h2>
+        <p class="page-desc">完成今日运动，主页将显示「已运动」</p>
+        <button id="btn-exercise" class="btn btn-exercise"><span class="btn-icon">🧗</span> 今日运动打卡</button>
+        <p id="exercise-status" class="exercise-status"></p>
+        <h3 class="chart-title">本周打卡</h3>
+        <div id="exercise-week-chart" class="week-dots"></div>
+      </section>
+    </aside>
+    <nav class="tab-nav">
+      <button class="tab-btn tab-btn--active" data-view="home"><span class="tab-icon">🥝</span> 首页</button>
+      <button class="tab-btn" data-view="stats"><span class="tab-icon">📊</span> 统计</button>
+      <button class="tab-btn" data-view="exercise"><span class="tab-icon">🧗</span> 运动</button>
+    </nav>
+    <footer class="footer"><p>数据保存在本地浏览器，不会上传到服务器</p></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
